@@ -1,0 +1,38 @@
+# Only what is needed to train / test is kept in the repo:
+#   ultralytics/, Data/, training.py, requirements.txt, yolov12n.pt
+
+# Python caches and build metadata
+*__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments (recreate with requirements.txt)
+.venv/
+venv/
+env/
+
+# Training / evaluation outputs
+/runs/
+wandb/
+*.cache
+
+# Weights (yolov12n.pt is kept: it ships with the repo)
+*.pt
+!yolov12n.pt
+*.onnx
+*.engine
+
+# Upstream YOLOv12 repo extras, not used for training / testing
+/assets/
+/docker/
+/examples/
+/logs/
+/tests/
+/mkdocs.yml
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store

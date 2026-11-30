@@ -1,0 +1,25 @@
+# Weed-YOLOv12 
+# Setup (Linux), run from inside this folder:
+#   wget -qO- https://astral.sh/uv/install.sh | sh                        # install uv (faster way to setup virtual environments and install dependencies)
+#   uv venv --python 3.11 && source .venv/bin/activate                    # Python 3.11: YOLOv12 was built with this.
+#   uv pip install -r requirements.txt --index-strategy unsafe-best-match # install everything below
+
+# PyTorch CUDA 12.8 builds (required for RTX 50-series / Blackwell GPUs; needs NVIDIA driver >= 570)
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+numpy==1.26.4
+scipy==1.13.0
+PyYAML==6.0.1
+opencv-python-headless==4.11.0.86   
+albumentations==2.0.4               
+huggingface-hub==0.23.2            
+psutil==5.9.8
+py-cpuinfo==9.0.0
+matplotlib==3.11.2
+pandas==2.3.3
+seaborn==0.13.2
+pillow==10.4.0
+tqdm==4.70.1
+requests==2.34.2
+ultralytics-thop==2.2.5
