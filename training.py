@@ -19,31 +19,38 @@ MODELS = [
     "yolov12n-P2-LD-SSFF",  # full model
 ]
 
+# Box losses
+LOSSES = [
+    "ciou",      # original YOLOv12 loss
+    "wiou_nwd",  # 0.5 * Wise-IoU v3 + 0.5 * (1 - NWD)
+]
+
 
 def main():
-    for name in MODELS:
-        print(f"\n===== Training {name} =====")
-        model = YOLO(f"{name}.yaml")
-        model.train(
-            data=str(DATA),
-            epochs=100,
-            patience=0,
-            imgsz=640,
-            batch=16,
-            workers=8,
-            device=0,
-            optimizer="SGD",
-            box_loss="wiou_nwd", nwd_ratio=0.5, nwd_c=48.0,
-            amp=False,
-            cache=False,
-            close_mosaic=10,
-            seed=42,
-            deterministic=True,
-            pretrained=False,
-            project=str(ROOT / "runs" / "train"),
-            name=name,
-            exist_ok=True,
-        )
+    for loss in LOSSES:
+        for name in MODELS:
+            print(f"\n===== Training {name} [{loss}] =====")
+            model = YOLO(f"{name}.yaml")
+            model.train(
+                data=str(DATA),
+                epochs=100,
+                patience=0,
+                imgsz=640,
+                batch=16,
+                workers=8,
+                device=0,
+                optimizer="SGD",
+                box_loss=loss, nwd_ratio=0.5, nwd_c=48.0,  # nwd_ratio / nwd_c are only used by wiou_nwd
+                amp=False,
+                cache=False,
+                close_mosaic=10,
+                seed=42,
+                deterministic=True,
+                pretrained=False,
+                project=str(ROOT / "runs" / "train" / loss),  
+                name=name,
+                exist_ok=True,
+            )
 
 
 if __name__ == "__main__":
