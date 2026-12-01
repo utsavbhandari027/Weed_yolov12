@@ -19,21 +19,28 @@ MODELS = [
     "yolov12n-P2-LD-SSFF",  # full model
 ]
 
+# Box losses (same names as in training.py)
+LOSSES = [
+    "ciou",      # original YOLOv12 loss
+    "wiou_nwd",  # 0.5 * Wise-IoU v3 + 0.5 * (1 - NWD)
+]
+
 
 def main():
-    for name in MODELS:
-        print(f"\n===== Testing {name} =====")
-        model = YOLO(ROOT / "runs" / "train" / name / "weights" / "best.pt")
-        model.val(
-            data=str(DATA),
-            split="test",
-            imgsz=640,
-            batch=16,
-            device=0,
-            project=str(ROOT / "runs" / "test"),
-            name=name,
-            exist_ok=True,
-        )
+    for loss in LOSSES:
+        for name in MODELS:
+            print(f"\n===== Testing {name} [{loss}] =====")
+            model = YOLO(ROOT / "runs" / "train" / loss / name / "weights" / "best.pt")
+            model.val(
+                data=str(DATA),
+                split="test",
+                imgsz=640,
+                batch=16,
+                device=0,
+                project=str(ROOT / "runs" / "test" / loss),  
+                name=name,
+                exist_ok=True,
+            )
 
 
 if __name__ == "__main__":
